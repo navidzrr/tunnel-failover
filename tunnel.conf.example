@@ -1,0 +1,29 @@
+# Per-host addressing. Copy to /etc/tunnel.conf and fill in for each side —
+# this is the only file that differs between the two hosts.
+
+# This host's role: "a" or "b". Determines which /30 address each tunnel takes.
+ROLE=a
+
+LOCAL_PUBLIC_IP=203.0.113.10
+REMOTE_PUBLIC_IP=203.0.113.20
+
+# Primary path: GRE (IP protocol 47).
+GRE_IFACE=gre1
+GRE_NET=10.99.99.0/30
+GRE_MTU=1476
+
+# Failover path: IPIP (IP protocol 4). Filtered independently of GRE in
+# practice, which is the point — the two paths don't fail together.
+IPIP_IFACE=ipip1
+IPIP_NET=10.99.98.0/30
+IPIP_MTU=1480
+
+# Stable address your services bind to. A dummy interface, routed over
+# whichever tunnel is currently healthy — so a failover changes one route,
+# and nothing your services do ever has to know which path is live.
+SVC_IFACE=tun-svc
+SVC_NET=10.99.100.0/30
+
+# Health check
+PROBE_INTERVAL_SECONDS=30
+PROBE_FAIL_THRESHOLD=3

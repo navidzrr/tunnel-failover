@@ -1,0 +1,8 @@
+[Unit]
+Description=Tunnel health probe (one-shot, triggered by tunnel-health.timer)
+After=tunnel.service
+Requires=tunnel.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/tunnel-health.sh

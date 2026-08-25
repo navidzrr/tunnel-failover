@@ -1,0 +1,13 @@
+[Unit]
+Description=Dual-protocol tunnel (GRE primary, IPIP failover)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/tunnel-up.sh
+ExecStop=/usr/local/sbin/tunnel-down.sh
+
+[Install]
+WantedBy=multi-user.target
